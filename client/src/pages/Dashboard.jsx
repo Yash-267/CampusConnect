@@ -86,11 +86,11 @@ export default function Dashboard() {
       <div className="flex flex-wrap items-end justify-between gap-4 border-b border-slate-200/60 pb-6">
         <div>
           <div className="flex items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-800 border border-amber-200/60">
-              <Sparkles size={13} className="text-amber-500" /> Campus Hub
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFD700] px-3 py-1 text-xs font-bold text-black border border-amber-300 shadow-2xs">
+              <Sparkles size={13} className="text-black" /> Campus Hub
             </span>
             {data.user.college && (
-              <span className="text-xs font-medium text-slate-400">
+              <span className="text-xs font-medium text-slate-500">
                 · {data.user.college}
               </span>
             )}
@@ -101,33 +101,86 @@ export default function Dashboard() {
           <p className="mt-1 text-sm text-slate-500">
             Track your collaborative teams, review incoming applicants, and discover new projects.
           </p>
+
+          {/* Quick Action Chips */}
+          <div className="mt-3 flex flex-wrap items-center gap-2">
+            <Link
+              to="/projects/create"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#FFD700] hover:bg-[#F0C800] px-3 py-1 text-xs font-bold text-black transition border border-amber-300 shadow-2xs"
+            >
+              <Plus size={13} className="text-black stroke-[2.5]" /> Post New Idea
+            </Link>
+            <Link
+              to="/projects"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#FFD700] hover:bg-[#F0C800] px-3 py-1 text-xs font-bold text-black transition border border-amber-300 shadow-2xs"
+            >
+              <FolderKanban size={13} className="text-black stroke-[2.5]" /> Explore All Teams
+            </Link>
+            <Link
+              to="/profile"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#FFD700] hover:bg-[#F0C800] px-3 py-1 text-xs font-bold text-black transition border border-amber-300 shadow-2xs"
+            >
+              <Users size={13} className="text-black stroke-[2.5]" /> View Profile
+            </Link>
+          </div>
         </div>
 
         <div className="flex items-center gap-2.5">
           <Link
             to="/projects"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50 transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:shadow-xs transition-all"
           >
             Browse Teams
           </Link>
           <Link
             to="/projects/create"
-            className="inline-flex items-center gap-2 rounded-xl bg-[#00072D] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#0a1744] transition-colors shadow-sm"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#00072D] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0a1744] hover:shadow-md transition-all shadow-sm"
           >
             <Plus size={16} /> New Project
           </Link>
         </div>
       </div>
 
+      {/* ── Contextual Mission Control Banner ── */}
+      {hasOutstandingTasks && (
+        <div className="rounded-2xl border border-amber-200/90 bg-gradient-to-r from-amber-50/90 via-amber-50/40 to-white p-4 shadow-xs flex flex-wrap items-center justify-between gap-3 transition-all">
+          <div className="flex items-center gap-3">
+            <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-[#FFD700] text-black shadow-xs border border-amber-300">
+              <Sparkles size={18} className="text-black" />
+            </div>
+            <div>
+              <p className="text-sm font-bold text-slate-900">
+                {totalPending > 0
+                  ? `You have ${totalPending} pending applicant${totalPending !== 1 ? "s" : ""} waiting for review.`
+                  : "You're all caught up on project requests!"}
+              </p>
+              <p className="text-xs text-slate-600">
+                {expiringSoon.length > 0
+                  ? `Reminder: "${expiringSoon[0].title}" deadline is approaching in less than 5 days.`
+                  : "Your active teams are recruiting students across campus."}
+              </p>
+            </div>
+          </div>
+          {totalPending > 0 && createdProjects.find((p) => (p.pendingRequestsCount || 0) > 0) && (
+            <Link
+              to={`/projects/${createdProjects.find((p) => (p.pendingRequestsCount || 0) > 0)._id}/requests`}
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#00072D] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#0a1744] shadow-xs transition"
+            >
+              Review Applicants →
+            </Link>
+          )}
+        </div>
+      )}
+
       {/* ── Metric Cards (Compact & Explanatory) ── */}
       <div className="grid gap-4 sm:grid-cols-3">
         {/* Metric 1: Projects Created */}
-        <div className="rounded-2xl border border-slate-200 bg-slate-100 p-4 shadow-xs transition hover:border-slate-300 hover:bg-slate-200/50">
+        <div className="rounded-2xl border border-slate-200 bg-slate-100 p-4 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#FFD700] hover:shadow-md hover:bg-slate-200/50">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
               Projects Created
             </span>
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-white text-amber-500 shadow-2xs border border-slate-200/60">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-white text-slate-900 shadow-2xs border border-slate-200/80">
               <FolderKanban size={16} />
             </div>
           </div>
@@ -149,12 +202,12 @@ export default function Dashboard() {
         </div>
 
         {/* Metric 2: Teams Joined (Fixed Logic) */}
-        <div className="rounded-2xl border border-slate-200 bg-slate-100 p-4 shadow-xs transition hover:border-slate-300 hover:bg-slate-200/50">
+        <div className="rounded-2xl border border-slate-200 bg-slate-100 p-4 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#FFD700] hover:shadow-md hover:bg-slate-200/50">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
               Teams Joined
             </span>
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-white text-amber-500 shadow-2xs border border-slate-200/60">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-white text-slate-900 shadow-2xs border border-slate-200/80">
               <Users size={16} />
             </div>
           </div>
@@ -174,18 +227,12 @@ export default function Dashboard() {
         </div>
 
         {/* Metric 3: Pending Requests */}
-        <div className="rounded-2xl border border-slate-200 bg-slate-100 p-4 shadow-xs transition hover:border-slate-300 hover:bg-slate-200/50">
+        <div className="rounded-2xl border border-slate-200 bg-slate-100 p-4 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#FFD700] hover:shadow-md hover:bg-slate-200/50">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
               Pending Requests
             </span>
-            <div
-              className={`flex h-8 w-8 items-center justify-center rounded-lg shadow-2xs border border-slate-200/60 ${
-                totalPending > 0
-                  ? "bg-amber-100 text-amber-700"
-                  : "bg-white text-amber-500"
-              }`}
-            >
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg shadow-2xs border border-slate-200/80 bg-white text-slate-900">
               <Bell size={16} />
             </div>
           </div>
@@ -218,7 +265,7 @@ export default function Dashboard() {
       {hasOutstandingTasks && (
         <div className="rounded-2xl border border-amber-200/80 bg-amber-50/60 p-4 sm:p-5">
           <div className="flex items-start gap-3">
-            <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-xl bg-amber-100 text-amber-700">
+            <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-xl bg-[#FFD700] text-black border border-amber-300">
               <AlertCircle size={20} />
             </div>
             <div className="min-w-0 flex-1">
@@ -293,7 +340,7 @@ export default function Dashboard() {
               return (
                 <div
                   key={proj._id}
-                  className="flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm transition hover:border-slate-300 hover:shadow-md"
+                  className="flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#FFD700] hover:shadow-md"
                 >
                   <div>
                     {/* Top match & category */}

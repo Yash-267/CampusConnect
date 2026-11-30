@@ -33,6 +33,7 @@ export default function Projects() {
   const [category, setCategory] = useState("All");
   const [role, setRole] = useState("All");
   const [selectedSkill, setSelectedSkill] = useState("");
+  const [quickFilter, setQuickFilter] = useState("all");
   const [sortBy, setSortBy] = useState("newest"); // "newest", "match", "deadline"
   const [page, setPage] = useState(1);
   const [loading, setLoading] = useState(true);
@@ -117,8 +118,27 @@ export default function Projects() {
   }, [q, category, role, selectedSkill, sortBy, page, currentUser]);
 
   const userSkills = currentUser?.skills || [];
+
+  const displayedProjects = projects.filter((p) => {
+    if (quickFilter === "one-slot") {
+      const platformMembers = p.members?.length || 0;
+      const existingMembers = p.existingMembersCount || 0;
+      const spotsLeft = (p.teamSize || 0) - (platformMembers + existingMembers);
+      return spotsLeft === 1 && p.isOpen;
+    }
+    if (quickFilter === "ending-soon") {
+      if (!p.deadline) return false;
+      const days = (new Date(p.deadline) - new Date()) / (1000 * 60 * 60 * 24);
+      return days >= 0 && days <= 7;
+    }
+    if (quickFilter === "remote") {
+      return String(p.mode).toLowerCase() === "remote";
+    }
+    return true;
+  });
+
   const hasActiveFilters =
-    q || category !== "All" || role !== "All" || selectedSkill || sortBy !== "newest";
+    q || category !== "All" || role !== "All" || selectedSkill || sortBy !== "newest" || quickFilter !== "all";
 
   function clearAllFilters() {
     setQ("");
@@ -126,6 +146,7 @@ export default function Projects() {
     setRole("All");
     setSelectedSkill("");
     setSortBy("newest");
+    setQuickFilter("all");
   }
 
   return (
@@ -291,21 +312,50 @@ export default function Projects() {
             </button>
           )}
         </div>
+
+        {/* Row 3: Quick Campus Filter Chips */}
+        <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-slate-200/80">
+          <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider mr-1">
+            Quick Filter:
+          </span>
+          {[
+            { id: "all", label: "✨ All Projects" },
+            { id: "one-slot", label: "🔥 1 Slot Left" },
+            { id: "ending-soon", label: "⏳ Ending Soon" },
+            { id: "remote", label: "💻 100% Remote" },
+          ].map((chip) => {
+            const active = quickFilter === chip.id;
+            return (
+              <button
+                key={chip.id}
+                type="button"
+                onClick={() => setQuickFilter(active && chip.id !== "all" ? "all" : chip.id)}
+                className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold transition-all ${
+                  active
+                    ? "bg-[#00072D] text-white shadow-xs"
+                    : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 hover:text-slate-900"
+                }`}
+              >
+                {chip.label}
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       {/* ── Results Display ── */}
       {loading ? (
-        <Loader label="Searching open campus projects..." />
+        <Loader type="cards" />
       ) : error ? (
         <div className="rounded-xl bg-rose-50 p-6 text-center">
           <p className="text-rose-700 text-sm font-medium">{error}</p>
         </div>
-      ) : projects.length === 0 ? (
+      ) : displayedProjects.length === 0 ? (
         <EmptyState
           title="No open projects found"
           subtitle={
             hasActiveFilters
-              ? "No open projects matched your active filters. Try clearing some filters or searching for different keywords."
+              ? "No open projects matched your active filters. Try clearing some filters or switching quick filters."
               : "No campus projects are currently recruiting. Be the first to start a team!"
           }
           action={
@@ -342,11 +392,12 @@ export default function Projects() {
           {/* Header count caption */}
           <div className="flex items-center justify-between text-xs text-slate-500">
             <p>
-              Showing {projects.length} project{projects.length !== 1 ? "s" : ""}
+              Showing {displayedProjects.length} project{displayedProjects.length !== 1 ? "s" : ""}
               {category !== "All" ? ` in "${category}"` : ""}
               {role !== "All" ? ` looking for "${role}"` : ""}
               {selectedSkill ? ` requiring ${selectedSkill}` : ""}
               {q ? ` matching "${q}"` : ""}
+              {quickFilter !== "all" ? ` (Filter: ${quickFilter})` : ""}
             </p>
             {userSkills.length > 0 && (
               <span className="flex items-center gap-1 text-slate-400 text-[11px]">
@@ -356,11 +407,11 @@ export default function Projects() {
           </div>
 
           {/* Single-Result Balanced Experience vs Multi-Result Grid */}
-          {projects.length === 1 ? (
+          {displayedProjects.length === 1 ? (
             <div className="grid gap-6 md:grid-cols-2">
               <div className="max-w-xl">
                 <ProjectCard
-                  project={projects[0]}
+                  project={displayedProjects[0]}
                   userSkills={userSkills}
                 />
               </div>
@@ -390,7 +441,7 @@ export default function Projects() {
             </div>
           ) : (
             <div className="grid gap-4 md:grid-cols-2">
-              {projects.map((project) => (
+              {displayedProjects.map((project) => (
                 <ProjectCard
                   key={project._id}
                   project={project}

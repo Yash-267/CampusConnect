@@ -24,23 +24,23 @@ export default function Layout() {
           </Link>
 
           {/* Desktop nav */}
-          <nav className="hidden items-center gap-1 md:flex">
+          <nav className="hidden h-full self-stretch items-center gap-1 md:flex">
             {links.map(({ to, label, icon: Icon }) => (
               <NavLink
                 key={to}
                 to={to}
-                end={to === "/projects"}
+                end={to === "/projects" || to === "/dashboard"}
                 className={({ isActive }) =>
-                  `flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
+                  `flex h-full items-center justify-center gap-2 px-4 text-sm font-semibold transition-colors rounded-none ${
                     isActive
-                      ? "bg-white text-[#00072D] font-bold shadow-xs border border-slate-200/80"
-                      : "text-slate-600 hover:bg-slate-200/70 hover:text-slate-900"
+                      ? "bg-[#FFD700] text-black shadow-none border-none"
+                      : "text-slate-600 hover:bg-slate-200/60 hover:text-slate-900"
                   }`
                 }
               >
                 {({ isActive }) => (
                   <>
-                    <Icon size={16} className={isActive ? "text-amber-500" : ""} />
+                    <Icon size={16} className={isActive ? "text-black" : "text-slate-500"} />
                     {label}
                   </>
                 )}
@@ -56,23 +56,23 @@ export default function Layout() {
         </div>
 
         {/* Mobile bottom nav */}
-        <nav className="flex gap-1 overflow-x-auto border-t border-slate-200 px-2 py-1.5 md:hidden bg-slate-100">
+        <nav className="flex h-14 overflow-x-auto border-t border-slate-200 md:hidden bg-slate-100">
           {links.map(({ to, label, icon: Icon }) => (
             <NavLink
               key={to}
               to={to}
-              end={to === "/projects"}
+              end={to === "/projects" || to === "/dashboard"}
               className={({ isActive }) =>
-                `flex flex-1 flex-col items-center gap-0.5 rounded-lg px-2 py-1.5 text-[10px] font-medium transition-colors ${
+                `flex flex-1 flex-col items-center justify-center gap-0.5 text-[10px] font-semibold transition-colors h-full rounded-none ${
                   isActive
-                    ? "bg-white text-[#00072D] font-bold shadow-xs border border-slate-200/80"
+                    ? "bg-[#FFD700] text-black"
                     : "text-slate-500 hover:text-slate-900"
                 }`
               }
             >
               {({ isActive }) => (
                 <>
-                  <Icon size={16} className={isActive ? "text-amber-500" : ""} />
+                  <Icon size={16} className={isActive ? "text-black" : ""} />
                   {label}
                 </>
               )}

@@ -17,6 +17,7 @@ import {
   Send,
   ShieldCheck,
   Sparkles,
+  Share2,
   Trash2,
   Users,
   X,
@@ -37,6 +38,15 @@ export default function ProjectDetails() {
   const [loading, setLoading] = useState(true);
   const [acting, setActing] = useState(false);
   const [error, setError] = useState("");
+  const [copied, setCopied] = useState(false);
+
+  function handleCopyLink() {
+    if (navigator?.clipboard) {
+      navigator.clipboard.writeText(window.location.href);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    }
+  }
 
   // Modals state
   const [showApplyModal, setShowApplyModal] = useState(false);
@@ -151,7 +161,7 @@ export default function ProjectDetails() {
             </button>
 
             <div className="flex items-start gap-3 border-b border-slate-100 pb-4">
-              <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-amber-50 text-amber-500 border border-amber-200/60">
+              <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-[#FFD700] text-black border border-amber-300">
                 <Send size={20} />
               </div>
               <div>
@@ -301,15 +311,36 @@ export default function ProjectDetails() {
                 )}
               </div>
 
-              <span
-                className={`rounded-full px-3 py-1 text-xs font-bold ${
-                  project.isOpen
-                    ? "bg-emerald-50 text-emerald-700 border border-emerald-200/60"
-                    : "bg-slate-100 text-slate-500"
-                }`}
-              >
-                {project.isOpen ? `Open · ${spotsLeft} spot${spotsLeft !== 1 ? "s" : ""} left` : "Closed"}
-              </span>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={handleCopyLink}
+                  title="Copy link to project"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-600 hover:bg-slate-50 transition shadow-2xs"
+                >
+                  {copied ? (
+                    <>
+                      <Check size={12} className="text-emerald-600" />
+                      <span className="text-emerald-700">Copied!</span>
+                    </>
+                  ) : (
+                    <>
+                      <Share2 size={12} className="text-slate-400" />
+                      <span>Share</span>
+                    </>
+                  )}
+                </button>
+
+                <span
+                  className={`rounded-full px-3 py-1 text-xs font-bold ${
+                    project.isOpen
+                      ? "bg-emerald-50 text-emerald-700 border border-emerald-200/60"
+                      : "bg-slate-100 text-slate-500"
+                  }`}
+                >
+                  {project.isOpen ? `Open · ${spotsLeft} spot${spotsLeft !== 1 ? "s" : ""} left` : "Closed"}
+                </span>
+              </div>
             </div>
 
             {/* Title & Creator */}
@@ -503,7 +534,7 @@ export default function ProjectDetails() {
                             {member.name || "Student"}
                           </p>
                           {isCreator && (
-                            <span className="rounded-md bg-amber-50 border border-amber-200/80 px-1.5 py-0.5 text-[10px] font-bold text-amber-800">
+                            <span className="rounded-md bg-[#FFD700] border border-amber-300 px-1.5 py-0.5 text-[10px] font-bold text-black">
                               LEAD
                             </span>
                           )}
@@ -636,7 +667,10 @@ export default function ProjectDetails() {
               <h2 className="text-sm font-bold uppercase tracking-wider text-slate-700">
                 Required Project Stack
               </h2>
-              <SkillBadges skills={project.requiredSkills} />
+              <SkillBadges
+                skills={project.requiredSkills}
+                matchedSkills={match?.matched || []}
+              />
             </div>
           )}
         </aside>

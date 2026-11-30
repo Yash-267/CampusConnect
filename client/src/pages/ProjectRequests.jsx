@@ -161,7 +161,7 @@ export default function ProjectRequests() {
           <div className="flex items-center gap-2">
             <h2 className="text-base font-bold text-slate-900">Pending Applicants</h2>
             {pending.length > 0 && (
-              <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-bold text-amber-800">
+              <span className="rounded-full bg-[#FFD700] px-2.5 py-0.5 text-xs font-bold text-black border border-amber-300">
                 {pending.length} awaiting decision
               </span>
             )}
