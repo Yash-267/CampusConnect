@@ -6,14 +6,14 @@ export default function SignUpPage() {
     <div className="grid min-h-screen lg:grid-cols-2">
       <div className="hidden flex-col justify-between bg-[#00072D] p-10 text-white lg:flex">
         <div className="flex items-center gap-2 text-lg font-semibold">
-          <GraduationCap className="text-amber-400" /> CampusConnect
+          <GraduationCap className="text-amber-400" /> CollabX
         </div>
 
         <div className="space-y-6 my-auto">
           <div className="overflow-hidden rounded-2xl border border-white/10 shadow-xl">
             <img
               src="/campus-banner.png"
-              alt="CampusConnect Banner"
+              alt="CollabX Banner"
               className="w-full h-auto object-cover"
             />
           </div>
@@ -25,7 +25,7 @@ export default function SignUpPage() {
           </div>
         </div>
 
-        <p className="text-sm text-slate-400">No passwords stored in MongoDB.</p>
+        <p className="text-sm text-slate-400">CollabX: Where Campus Ideas Meet Dream Teams</p>
       </div>
       <div className="flex items-center justify-center p-6">
         <SignUp routing="path" path="/sign-up" signInUrl="/sign-in" fallbackRedirectUrl="/dashboard" />

@@ -1,6 +1,7 @@
-# CampusConnect
+# CollabX 🚀
+> **Where Campus Ideas Meet Dream Teams**
 
-**CampusConnect** is a full-stack campus collaboration platform where college students can create projects, find teammates, and manage join requests — all based on real skill matching.
+**CollabX** is a modern full-stack campus collaboration platform where college students can create projects, find teammates, and manage join requests — all based on real skill matching.
 
 Built with the **MERN stack** + **Clerk** authentication.
 
@@ -80,7 +81,7 @@ Built with the **MERN stack** + **Clerk** authentication.
 ## 📂 Project Structure
 
 ```
-CampusConnect/
+CollabX/
 │
 ├── package.json              # Root — runs both servers with concurrently
 │

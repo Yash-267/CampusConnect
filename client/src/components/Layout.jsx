@@ -20,7 +20,7 @@ export default function Layout() {
             <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#00072D] text-amber-400 shadow-xs">
               <GraduationCap size={18} />
             </span>
-            <span className="hidden sm:inline">CampusConnect</span>
+            <span className="hidden sm:inline">CollabX</span>
           </Link>
 
           {/* Desktop nav */}
