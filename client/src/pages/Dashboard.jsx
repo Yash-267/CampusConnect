@@ -226,11 +226,11 @@ export default function Dashboard() {
           </div>
         </div>
 
-        {/* Metric 3: Pending Requests */}
+        {/* Metric 3: Incoming Requests */}
         <div className="rounded-2xl border border-slate-200 bg-slate-100 p-4 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#FFD700] hover:shadow-md hover:bg-slate-200/50">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-              Pending Requests
+              Incoming Requests
             </span>
             <div className="flex h-8 w-8 items-center justify-center rounded-lg shadow-2xs border border-slate-200/80 bg-white text-slate-900">
               <Bell size={16} />

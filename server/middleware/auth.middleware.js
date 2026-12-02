@@ -1,5 +1,5 @@
 import { getAuth, clerkClient } from "@clerk/express";
-import User from "../models/User.js";
+import User from "../modules/user/user.model.js";
 
 /**
  * Extract userId from request.
@@ -98,4 +98,3 @@ export async function requireDbUser(req, res, next) {
     res.status(500).json({ message: error.message || "Failed to load user profile" });
   }
 }
-

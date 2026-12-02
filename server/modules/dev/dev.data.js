@@ -1,10 +1,4 @@
-import express from "express";
-import User from "../models/User.js";
-import Project from "../models/Project.js";
-
-const router = express.Router();
-
-const SEED_USERS = [
+export const SEED_USERS = [
   {
     clerkId: "seed_user_aryan_dtu",
     name: "Aryan Sharma",
@@ -92,14 +86,15 @@ const SEED_USERS = [
   },
 ];
 
-function futureDate(days) {
+export function futureDate(days) {
   return new Date(Date.now() + days * 24 * 60 * 60 * 1000);
 }
 
-const SEED_PROJECTS_DEF = [
+export const SEED_PROJECTS_DEF = [
   {
     title: "Smart Campus Navigation & Interactive Event Map",
-    description: "A high-speed interactive map for new students and visitors to navigate campus buildings, lecture halls, labs, and live campus fest events. We need a frontend teammate to implement the map rendering layer and filter controls for department buildings.",
+    description:
+      "A high-speed interactive map for new students and visitors to navigate campus buildings, lecture halls, labs, and live campus fest events. We need a frontend teammate to implement the map rendering layer and filter controls for department buildings.",
     category: "Web Development",
     targetRole: "Frontend Developer",
     stage: "In Progress",
@@ -114,7 +109,8 @@ const SEED_PROJECTS_DEF = [
   },
   {
     title: "College Canteen Food Pre-Ordering & Queue Buster",
-    description: "Solves the 20-minute rush between lectures by enabling students to browse the daily canteen menu, pre-order meals, and get live token updates. Looking for a backend developer to build robust order validation endpoints and database schemas.",
+    description:
+      "Solves the 20-minute rush between lectures by enabling students to browse the daily canteen menu, pre-order meals, and get live token updates. Looking for a backend developer to build robust order validation endpoints and database schemas.",
     category: "Web Development",
     targetRole: "Backend Developer",
     stage: "Planning",
@@ -129,7 +125,8 @@ const SEED_PROJECTS_DEF = [
   },
   {
     title: "Hostel Maintenance & Asset Complaint Desk",
-    description: "A digital tracking system replacing paper complaint registers in student hostels. Students can log electrical, plumbing, or Wi-Fi issues with room tags and track resolution status in real time with automated warden escalations.",
+    description:
+      "A digital tracking system replacing paper complaint registers in student hostels. Students can log electrical, plumbing, or Wi-Fi issues with room tags and track resolution status in real time with automated warden escalations.",
     category: "Web Development",
     targetRole: "Full Stack Developer",
     stage: "In Progress",
@@ -144,7 +141,8 @@ const SEED_PROJECTS_DEF = [
   },
   {
     title: "Automated Lecture Summarizer & Note Generator using LLMs",
-    description: "An AI tool that ingests audio/video lecture recordings or syllabus PDF documents and produces concise chapter summaries, formula sheets, and self-test flashcards. Need an ML engineer to build embedding pipelines and prompt workflows.",
+    description:
+      "An AI tool that ingests audio/video lecture recordings or syllabus PDF documents and produces concise chapter summaries, formula sheets, and self-test flashcards. Need an ML engineer to build embedding pipelines and prompt workflows.",
     category: "AI/ML",
     targetRole: "AI / ML Engineer",
     stage: "Idea",
@@ -159,7 +157,8 @@ const SEED_PROJECTS_DEF = [
   },
   {
     title: "Campus Lost and Found Portal with Image Similarity Matching",
-    description: "Students frequently misplace ID cards, calculators, chargers, and notebooks across campus libraries and auditoriums. This portal allows uploaders to post photos of found items and uses image embeddings to notify matching claim requests automatically.",
+    description:
+      "Students frequently misplace ID cards, calculators, chargers, and notebooks across campus libraries and auditoriums. This portal allows uploaders to post photos of found items and uses image embeddings to notify matching claim requests automatically.",
     category: "AI/ML",
     targetRole: "Full Stack Developer",
     stage: "Planning",
@@ -174,7 +173,8 @@ const SEED_PROJECTS_DEF = [
   },
   {
     title: "HackIndia 2026: Offline Disaster Relief Aid Distribution Platform",
-    description: "Building our submission for the national 36-hour HackIndia hackathon! Our idea coordinates emergency supply distribution in offline or low-connectivity zones using local sync protocols and mesh relays. Looking for a strong problem solver to join our core team.",
+    description:
+      "Building our submission for the national 36-hour HackIndia hackathon! Our idea coordinates emergency supply distribution in offline or low-connectivity zones using local sync protocols and mesh relays. Looking for a strong problem solver to join our core team.",
     category: "Hackathon",
     targetRole: "Full Stack Developer",
     stage: "Planning",
@@ -189,7 +189,8 @@ const SEED_PROJECTS_DEF = [
   },
   {
     title: "Student Placement Drive & Mock Interview Preparation Tracker",
-    description: "A student dashboard to track on-campus placement schedules, company eligibility criteria, aptitude test dates, and peer-to-peer mock interview practice. Seeking a frontend developer to create intuitive company profile and timeline cards.",
+    description:
+      "A student dashboard to track on-campus placement schedules, company eligibility criteria, aptitude test dates, and peer-to-peer mock interview practice. Seeking a frontend developer to create intuitive company profile and timeline cards.",
     category: "Web Development",
     targetRole: "Frontend Developer",
     stage: "In Progress",
@@ -204,7 +205,8 @@ const SEED_PROJECTS_DEF = [
   },
   {
     title: "Peer-to-Peer Campus Textbook & Lab Equipment Exchange",
-    description: "A platform for senior students to hand down expensive semester textbooks, lab coats, drafting kits, and electronics kits to incoming freshers at fair rates or free exchange. Need a backend dev to build search indexing and verification logic.",
+    description:
+      "A platform for senior students to hand down expensive semester textbooks, lab coats, drafting kits, and electronics kits to incoming freshers at fair rates or free exchange. Need a backend dev to build search indexing and verification logic.",
     category: "Web Development",
     targetRole: "Backend Developer",
     stage: "Planning",
@@ -219,7 +221,8 @@ const SEED_PROJECTS_DEF = [
   },
   {
     title: "Campus Electric Shuttle Live GPS Tracking System",
-    description: "Tracks university internal electric shuttles and gives students live estimated arrival times (ETA) at various hostel and department stops. Seeking an enthusiastic mobile developer to build real-time GPS map views.",
+    description:
+      "Tracks university internal electric shuttles and gives students live estimated arrival times (ETA) at various hostel and department stops. Seeking an enthusiastic mobile developer to build real-time GPS map views.",
     category: "Mobile",
     targetRole: "Mobile Developer",
     stage: "Idea",
@@ -234,7 +237,8 @@ const SEED_PROJECTS_DEF = [
   },
   {
     title: "Automated Course Attendance & Proxy Alert System",
-    description: "An automated system helping course representatives and professors log attendance with QR verification, flagging low attendance thresholds automatically before students get barred from end-semester exams.",
+    description:
+      "An automated system helping course representatives and professors log attendance with QR verification, flagging low attendance thresholds automatically before students get barred from end-semester exams.",
     category: "Web Development",
     targetRole: "Full Stack Developer",
     stage: "In Progress",
@@ -249,7 +253,8 @@ const SEED_PROJECTS_DEF = [
   },
   {
     title: "AI Resume Keyword Matcher for College Placement Drives",
-    description: "Parses student resumes and compares them against specific tech job descriptions from visiting campus recruiters (Amazon, Microsoft, TCS, etc.), recommending missing keywords and skill badge improvements before application deadlines.",
+    description:
+      "Parses student resumes and compares them against specific tech job descriptions from visiting campus recruiters (Amazon, Microsoft, TCS, etc.), recommending missing keywords and skill badge improvements before application deadlines.",
     category: "AI/ML",
     targetRole: "AI / ML Engineer",
     stage: "Planning",
@@ -264,7 +269,8 @@ const SEED_PROJECTS_DEF = [
   },
   {
     title: "College Sports Fest Live Scoreboard & Fixture Management",
-    description: "A fast-updating scoreboard and bracket manager for the annual inter-college sports meet (Cricket, Football, Badminton, Basketball). We need a responsive frontend dev to build the live match card and standings table.",
+    description:
+      "A fast-updating scoreboard and bracket manager for the annual inter-college sports meet (Cricket, Football, Badminton, Basketball). We need a responsive frontend dev to build the live match card and standings table.",
     category: "Web Development",
     targetRole: "Frontend Developer",
     stage: "Polishing",
@@ -279,7 +285,8 @@ const SEED_PROJECTS_DEF = [
   },
   {
     title: "Smart Lab Hardware Equipment & Sensor Kit Reservation System",
-    description: "A department inventory management system that lets student project teams reserve Arduino kits, oscilloscope stations, robotic arms, and 3D printers, reducing scheduling conflicts during capstone submissions.",
+    description:
+      "A department inventory management system that lets student project teams reserve Arduino kits, oscilloscope stations, robotic arms, and 3D printers, reducing scheduling conflicts during capstone submissions.",
     category: "Web Development",
     targetRole: "Backend Developer",
     stage: "Planning",
@@ -294,7 +301,8 @@ const SEED_PROJECTS_DEF = [
   },
   {
     title: "University Open-Source Club CLI & Timetable Scraping API",
-    description: "An open-source developer project creating a unified terminal CLI and JSON API for student timetables, exam room seatings, and university announcements. Open to all students who want to learn Git workflows and make open-source pull requests.",
+    description:
+      "An open-source developer project creating a unified terminal CLI and JSON API for student timetables, exam room seatings, and university announcements. Open to all students who want to learn Git workflows and make open-source pull requests.",
     category: "Open Source",
     targetRole: "General Collaborator",
     stage: "In Progress",
@@ -309,7 +317,8 @@ const SEED_PROJECTS_DEF = [
   },
   {
     title: "Computer Lab Energy & Workstation Monitor",
-    description: "Analyzing power usage and idle compute time across university department computer labs to recommend automated shutdown schedules. Seeking a data analyst to clean power meter logs and construct visual energy savings reports.",
+    description:
+      "Analyzing power usage and idle compute time across university department computer labs to recommend automated shutdown schedules. Seeking a data analyst to clean power meter logs and construct visual energy savings reports.",
     category: "Data Science",
     targetRole: "Data Analyst",
     stage: "Planning",
@@ -323,62 +332,3 @@ const SEED_PROJECTS_DEF = [
     daysUntilDeadline: 24,
   },
 ];
-
-// Endpoint: GET or POST /api/dev/seed-projects
-router.all("/seed-projects", async (_req, res) => {
-  try {
-    // 1. Seed students
-    const userMap = {};
-    for (const userData of SEED_USERS) {
-      const user = await User.findOneAndUpdate(
-        { clerkId: userData.clerkId },
-        { $set: userData },
-        { upsert: true, new: true }
-      );
-      const key = userData.clerkId.split("_")[2];
-      userMap[key] = user;
-    }
-
-    // 2. Clear old seeded projects only (preserves user personal projects)
-    const seedUserIds = Object.values(userMap).map((u) => u._id);
-    await Project.deleteMany({ creatorId: { $in: seedUserIds } });
-
-    // 3. Create 15 projects
-    const created = [];
-    for (const p of SEED_PROJECTS_DEF) {
-      const creator = userMap[p.creatorKey] || Object.values(userMap)[0];
-      const deadline = futureDate(p.daysUntilDeadline);
-
-      const doc = await Project.create({
-        title: p.title,
-        description: p.description,
-        category: p.category,
-        targetRole: p.targetRole,
-        stage: p.stage,
-        commitment: p.commitment,
-        mode: p.mode,
-        requiredSkills: p.requiredSkills,
-        teamSize: p.teamSize,
-        existingMembersCount: p.existingMembersCount,
-        whatsappNumber: p.whatsappNumber,
-        creatorId: creator._id,
-        members: [creator._id],
-        isOpen: true,
-        deadline,
-      });
-      created.push(doc.title);
-    }
-
-    res.json({
-      ok: true,
-      message: `Successfully seeded ${created.length} campus projects!`,
-      creatorsCount: Object.keys(userMap).length,
-      projects: created,
-    });
-  } catch (err) {
-    console.error("Seed API error:", err);
-    res.status(500).json({ ok: false, error: err.message });
-  }
-});
-
-export default router;
