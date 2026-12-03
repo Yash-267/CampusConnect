@@ -14,7 +14,7 @@ export async function create(req, res) {
 export async function list(req, res) {
   try {
     const data = await projectService.listProjects(req.query);
-    res.json(data);
+    res.status(200).json(data);
   } catch (error) {
     console.error("list projects:", error);
     res.status(error.status || 500).json({ message: error.message || "Failed to load projects" });
@@ -24,7 +24,7 @@ export async function list(req, res) {
 export async function getOne(req, res) {
   try {
     const data = await projectService.getProjectById(req.params.id, req.dbUser._id);
-    res.json(data);
+    res.status(200).json(data);
   } catch (error) {
     console.error("get project:", error);
     res.status(error.status || 500).json({ message: error.message || "Failed to load project" });
@@ -34,7 +34,7 @@ export async function getOne(req, res) {
 export async function update(req, res) {
   try {
     const populated = await projectService.updateProject(req.project, req.body);
-    res.json({ project: populated });
+    res.status(200).json({ project: populated });
   } catch (error) {
     console.error("edit project:", error);
     res.status(error.status || 500).json({ message: error.message || "Failed to update project" });
@@ -59,7 +59,7 @@ export async function join(req, res) {
 export async function leave(req, res) {
   try {
     await projectService.leaveProject(req.project, req.dbUser._id);
-    res.json({ message: "You have left the project" });
+    res.status(200).json({ message: "You have left the project" });
   } catch (error) {
     console.error("leave project:", error);
     res.status(error.status || 500).json({ message: error.message || "Failed to leave project" });
@@ -69,7 +69,7 @@ export async function leave(req, res) {
 export async function listRequests(req, res) {
   try {
     const requests = await joinRequestService.getRequestsForProject(req.project._id);
-    res.json({ project: req.project, requests });
+    res.status(200).json({ project: req.project, requests });
   } catch (error) {
     console.error("get requests:", error);
     res.status(error.status || 500).json({ message: error.message || "Failed to load join requests" });
@@ -79,7 +79,7 @@ export async function listRequests(req, res) {
 export async function remove(req, res) {
   try {
     await projectService.deleteProjectCascade(req.project);
-    res.json({ message: "Project deleted successfully" });
+    res.status(200).json({ message: "Project deleted successfully" });
   } catch (error) {
     console.error("delete project:", error);
     res.status(error.status || 500).json({ message: error.message || "Failed to delete project" });

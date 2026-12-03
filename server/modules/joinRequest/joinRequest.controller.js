@@ -7,7 +7,7 @@ async function handleDecision(req, res, nextStatus) {
       req.project,
       nextStatus
     );
-    res.json(result);
+    res.status(200).json(result);
   } catch (err) {
     res.status(err.status || 500).json({ message: err.message || "Server error" });
   }

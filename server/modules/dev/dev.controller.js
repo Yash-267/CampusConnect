@@ -3,7 +3,7 @@ import { seedDemoProjects } from "./dev.service.js";
 export async function seedProjects(_req, res) {
   try {
     const { created, creatorsCount } = await seedDemoProjects();
-    res.json({
+    res.status(200).json({
       ok: true,
       message: `Successfully seeded ${created.length} campus projects!`,
       creatorsCount,

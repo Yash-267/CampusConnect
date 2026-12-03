@@ -59,7 +59,7 @@ app.use(
 );
 app.use(express.json());
 app.get("/api/health", (_req, res) => {
-  res.json({ ok: true });
+  res.status(200).json({ ok: true });
 });
 
 // Development routes for testing & seeding (accessible without Clerk auth)
